@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: GeneralSans;
+    --font-body: GeneralSans;
+    --font-mono: GeistMono;
+    --radius: 0.625rem;
+
+    --background: 0.99 0 0;
+    --foreground: 0.13 0 0;
+    --card: 0.97 0 0;
+    --card-foreground: 0.13 0 0;
+    --popover: 0.96 0 0;
+    --popover-foreground: 0.13 0 0;
+
+    --primary: 0.55 0.2 142;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.65 0.15 230;
+    --secondary-foreground: 0.98 0 0;
+    --muted: 0.9 0 0;
+    --muted-foreground: 0.55 0 0;
+
+    --accent: 0.68 0.18 142;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --success: 0.62 0.15 142;
+    --success-foreground: 0.98 0 0;
+    --warning: 0.68 0.14 70;
+    --warning-foreground: 0.13 0 0;
+
+    --border: 0.88 0 0;
+    --input: 0.92 0 0;
+    --ring: 0.6 0.15 230;
+
+    --chart-1: 0.68 0.2 142;
+    --chart-2: 0.65 0.15 230;
+    --chart-3: 0.72 0.14 70;
+    --chart-4: 0.62 0.18 142;
+    --chart-5: 0.55 0.22 25;
+
+    --sidebar: 0.98 0 0;
+    --sidebar-foreground: 0.13 0 0;
+    --sidebar-primary: 0.55 0.2 142;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.9 0 0;
+    --sidebar-accent-foreground: 0.13 0 0;
+    --sidebar-border: 0.88 0 0;
+    --sidebar-ring: 0.55 0.2 142;
+  }
+
+  .dark {
+    --background: 0.14 0.008 240;
+    --foreground: 0.93 0 0;
+    --card: 0.18 0.008 240;
+    --card-foreground: 0.93 0 0;
+    --popover: 0.16 0.008 240;
+    --popover-foreground: 0.93 0 0;
+
+    --primary: 0.62 0.18 142;
+    --primary-foreground: 0.98 0 0;
+
+    --secondary: 0.55 0.15 230;
+    --secondary-foreground: 0.98 0 0;
+    --muted: 0.22 0.006 240;
+    --muted-foreground: 0.62 0 0;
+
+    --accent: 0.65 0.2 142;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --success: 0.62 0.15 142;
+    --success-foreground: 0.98 0 0;
+    --warning: 0.72 0.14 70;
+    --warning-foreground: 0.13 0 0;
+
+    --border: 0.26 0.008 240;
+    --input: 0.24 0.008 240;
+    --ring: 0.55 0.18 230;
+
+    --chart-1: 0.68 0.2 142;
+    --chart-2: 0.62 0.18 230;
+    --chart-3: 0.72 0.14 70;
+    --chart-4: 0.62 0.18 142;
+    --chart-5: 0.62 0.22 25;
+
+    --sidebar: 0.16 0.008 240;
+    --sidebar-foreground: 0.93 0 0;
+    --sidebar-primary: 0.62 0.18 142;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.22 0.006 240;
+    --sidebar-accent-foreground: 0.93 0 0;
+    --sidebar-border: 0.26 0.008 240;
+    --sidebar-ring: 0.62 0.18 142;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+    background-color: oklch(var(--background));
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "GeneralSans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GeistMono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px
+      rgba(0, 0, 0, 0.1);
+  }
+
+  .avatar-sm {
+    @apply inline-flex items-center justify-center w-8 h-8 rounded-full ring-2 ring-offset-2 ring-offset-[oklch(var(--card))] ring-[oklch(var(--border))];
+  }
+
+  .avatar-md {
+    @apply inline-flex items-center justify-center w-12 h-12 rounded-full ring-2 ring-offset-2 ring-offset-[oklch(var(--card))] ring-[oklch(var(--border))];
+  }
+
+  .avatar-lg {
+    @apply inline-flex items-center justify-center w-16 h-16 rounded-full ring-2 ring-offset-2 ring-offset-[oklch(var(--card))] ring-[oklch(var(--border))];
+  }
+
+  .station-drop {
+    @apply relative border-2 border-dashed border-border rounded-lg p-4 transition-all;
+  }
+  .station-drop:hover {
+    border-color: oklch(var(--primary));
+    background-color: oklch(var(--background) / 0.5);
+  }
+
+  .station-drop-active {
+    border-color: oklch(var(--primary));
+    background-color: oklch(var(--primary) / 0.1);
+    outline: 2px solid oklch(var(--primary) / 0.5);
+    outline-offset: 0;
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "overview": "KitchenMap Scheduler is a spatial drag-and-drop kitchen staff scheduling SaaS. Kitchen managers build a visual floorplan with stations, then drag employee avatars onto stations to assign shifts — no calendar grids.",
+  "features": [
+    "Visual kitchen canvas builder with drag-and-drop station placement",
+    "Drag employee avatars from sidebar onto station drop zones",
+    "Multi-role authentication: Owner, Manager, Employee",
+    "Employee management with photo uploads and availability badges",
+    "Read-only employee portal showing assigned stations",
+    "Real-time auto-save for schedules",
+    "Dark mode with green/blue restaurant aesthetic",
+    "Responsive design + PWA installable"
+  ],
+  "category": "productivity",
+  "tags": [
+    "restaurant",
+    "scheduling",
+    "drag-and-drop",
+    "kitchen",
+    "staff-management",
+    "saas",
+    "pwa"
+  ],
+  "last_updated": "2026-05-05T22:29:00.170Z"
+}

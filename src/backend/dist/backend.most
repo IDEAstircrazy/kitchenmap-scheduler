@@ -1,0 +1,134 @@
+// Version: 1.0.0
+type Assignment__211250706 =
+  {employeeIds : [EmployeeId__291433800]; stationId : StationId__321443843};
+type Availability__767037644 = {#Available; #Pending; #Unavailable};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type EmployeeId__291433800 = Nat;
+type Employee__808965025 =
+  {
+    active : Bool;
+    availability : Availability__767037644;
+    hourlyRate : Float;
+    id : EmployeeId__291433800;
+    name : Text;
+    photoUrl : ?Text;
+    restaurantId : RestaurantId__389023155;
+    role : Text;
+    skills : [Text]
+  };
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type KitchenLayout__849431742 =
+  {
+    backgroundImageUrl : ?Text;
+    createdAt : Timestamp__301639476;
+    id : LayoutId__316990443;
+    name : Text;
+    restaurantId : RestaurantId__389023155;
+    stations : [Station__747429711];
+    updatedAt : Timestamp__301639476
+  };
+type LayoutId__316990443 = Nat;
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type RestaurantId__389023155 = Nat;
+type Restaurant__761304188 =
+  {
+    address : Text;
+    createdAt : Timestamp__301639476;
+    employeeCount : Nat;
+    id : RestaurantId__389023155;
+    managerIds : [Principal];
+    name : Text;
+    ownerId : Principal;
+    scheduleCount : Nat
+  };
+type ScheduleId__346114795 = Nat;
+type ScheduleStatus__577592411 = {#Draft; #Published};
+type Schedule__980355502 =
+  {
+    assignments : [Assignment__211250706];
+    createdAt : Timestamp__301639476;
+    id : ScheduleId__346114795;
+    kitchenLayoutId : LayoutId__316990443;
+    restaurantId : RestaurantId__389023155;
+    shiftDate : Text;
+    shiftLabel : Text;
+    status : ScheduleStatus__577592411;
+    updatedAt : Timestamp__301639476
+  };
+type StationId__321443843 = Text;
+type Station__747429711 =
+  {
+    height : Float;
+    icon : Text;
+    id : StationId__321443843;
+    stationLabel : Text;
+    stationType : Text;
+    width : Float;
+    x : Float;
+    y : Float
+  };
+type Timestamp__301639476 = Int;
+type UserRoleEntry__329152688 =
+  {restaurantId : RestaurantId__389023155; role : UserRole__172357791};
+type UserRole__172357791 = {#Employee; #Manager; #Owner};
+actor {
+  stable employeeIdCounter :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable employees :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Employee__808965025]];
+      var elementIndex : Nat__490723111
+    };
+  stable layoutIdCounter :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable layouts :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?KitchenLayout__849431742]];
+      var elementIndex : Nat__490723111
+    };
+  stable restaurantIdCounter :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable restaurants :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Restaurant__761304188]];
+      var elementIndex : Nat__490723111
+    };
+  stable scheduleIdCounter :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable schedules :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Schedule__980355502]];
+      var elementIndex : Nat__490723111
+    };
+  stable userRoles :
+    {
+      var root : Node__46230540<Principal, UserRoleEntry__329152688>;
+      var size : Nat__490723111
+    }
+};

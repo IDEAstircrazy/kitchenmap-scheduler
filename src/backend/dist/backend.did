@@ -1,0 +1,187 @@
+type UserRoleEntry = 
+ record {
+   restaurantId: RestaurantId;
+   role: UserRole;
+ };
+type UserRole = 
+ variant {
+   Employee;
+   Manager;
+   Owner;
+ };
+type UpdateScheduleArgs = 
+ record {
+   id: ScheduleId;
+   kitchenLayoutId: LayoutId;
+   shiftDate: text;
+   shiftLabel: text;
+ };
+type UpdateRestaurantArgs = 
+ record {
+   address: text;
+   id: RestaurantId;
+   name: text;
+ };
+type UpdateLayoutArgs = 
+ record {
+   backgroundImageUrl: opt text;
+   id: LayoutId;
+   name: text;
+   stations: vec Station;
+ };
+type UpdateEmployeeArgs = 
+ record {
+   active: bool;
+   availability: Availability;
+   hourlyRate: float64;
+   id: EmployeeId;
+   name: text;
+   photoUrl: opt text;
+   role: text;
+   skills: vec text;
+ };
+type Timestamp = int;
+type StationId = text;
+type Station = 
+ record {
+   height: float64;
+   icon: text;
+   id: StationId;
+   stationLabel: text;
+   stationType: text;
+   width: float64;
+   x: float64;
+   y: float64;
+ };
+type ScheduleStatus = 
+ variant {
+   Draft;
+   Published;
+ };
+type ScheduleId = nat;
+type Schedule = 
+ record {
+   assignments: vec Assignment;
+   createdAt: Timestamp;
+   id: ScheduleId;
+   kitchenLayoutId: LayoutId;
+   restaurantId: RestaurantId;
+   shiftDate: text;
+   shiftLabel: text;
+   status: ScheduleStatus;
+   updatedAt: Timestamp;
+ };
+type RestaurantId = nat;
+type Restaurant = 
+ record {
+   address: text;
+   createdAt: Timestamp;
+   employeeCount: nat;
+   id: RestaurantId;
+   managerIds: vec principal;
+   name: text;
+   ownerId: principal;
+   scheduleCount: nat;
+ };
+type LayoutId = nat;
+type KitchenLayout = 
+ record {
+   backgroundImageUrl: opt text;
+   createdAt: Timestamp;
+   id: LayoutId;
+   name: text;
+   restaurantId: RestaurantId;
+   stations: vec Station;
+   updatedAt: Timestamp;
+ };
+type EmployeeId = nat;
+type Employee = 
+ record {
+   active: bool;
+   availability: Availability;
+   hourlyRate: float64;
+   id: EmployeeId;
+   name: text;
+   photoUrl: opt text;
+   restaurantId: RestaurantId;
+   role: text;
+   skills: vec text;
+ };
+type CreateScheduleArgs = 
+ record {
+   kitchenLayoutId: LayoutId;
+   restaurantId: RestaurantId;
+   shiftDate: text;
+   shiftLabel: text;
+ };
+type CreateRestaurantArgs = 
+ record {
+   address: text;
+   name: text;
+ };
+type CreateLayoutArgs = 
+ record {
+   backgroundImageUrl: opt text;
+   name: text;
+   restaurantId: RestaurantId;
+   stations: vec Station;
+ };
+type CreateEmployeeArgs = 
+ record {
+   availability: Availability;
+   hourlyRate: float64;
+   name: text;
+   photoUrl: opt text;
+   restaurantId: RestaurantId;
+   role: text;
+   skills: vec text;
+ };
+type Availability = 
+ variant {
+   Available;
+   Pending;
+   Unavailable;
+ };
+type Assignment = 
+ record {
+   employeeIds: vec EmployeeId;
+   stationId: StationId;
+ };
+service : {
+  addManager: (restaurantId: RestaurantId, manager: principal) -> (bool);
+  assignRole: (restaurantId: RestaurantId, target: principal, role:
+   UserRole) -> (bool);
+  createEmployee: (args: CreateEmployeeArgs) -> (Employee);
+  createLayout: (args: CreateLayoutArgs) -> (KitchenLayout);
+  createRestaurant: (args: CreateRestaurantArgs) -> (Restaurant);
+  createSchedule: (args: CreateScheduleArgs) -> (Schedule);
+  deleteEmployee: (id: EmployeeId) -> (bool);
+  deleteLayout: (id: LayoutId) -> (bool);
+  deleteRestaurant: (id: RestaurantId) -> (bool);
+  deleteSchedule: (id: ScheduleId) -> (bool);
+  getAssignedEmployees: (scheduleId: ScheduleId) -> (vec Employee) query;
+  getEmployee: (id: EmployeeId) -> (opt Employee) query;
+  getLayout: (id: LayoutId) -> (opt KitchenLayout) query;
+  getMyRole: (restaurantId: RestaurantId) -> (opt UserRoleEntry) query;
+  getMySchedule: (restaurantId: RestaurantId, employeeId: EmployeeId) ->
+   (vec Schedule) query;
+  getRestaurant: (id: RestaurantId) -> (opt Restaurant) query;
+  getSchedule: (id: ScheduleId) -> (opt Schedule) query;
+  getUsersByRestaurant: (restaurantId: RestaurantId) ->
+   (vec record {
+          principal;
+          UserRole;
+        }) query;
+  listEmployees: (restaurantId: RestaurantId) -> (vec Employee) query;
+  listLayouts: (restaurantId: RestaurantId) -> (vec KitchenLayout) query;
+  listMyRestaurants: () -> (vec Restaurant) query;
+  listSchedules: (restaurantId: RestaurantId) -> (vec Schedule) query;
+  publishSchedule: (scheduleId: ScheduleId) -> (bool);
+  removeManager: (restaurantId: RestaurantId, manager: principal) -> (bool);
+  updateAssignments: (scheduleId: ScheduleId, assignments: vec Assignment) ->
+   (bool);
+  updateEmployee: (args: UpdateEmployeeArgs) -> (bool);
+  updateLayout: (args: UpdateLayoutArgs) -> (bool);
+  updateRestaurant: (args: UpdateRestaurantArgs) -> (bool);
+  updateSchedule: (args: UpdateScheduleArgs) -> (bool);
+}
